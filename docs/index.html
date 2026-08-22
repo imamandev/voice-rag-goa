@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Hacker House Goa 2026 | Voice RAG Assistant</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Interactive Tech Flowing Canvas Background (Fixed Fullscreen) -->
+  <div class="background-canvas-wrapper">
+    <canvas id="techBackgroundCanvas" class="tech-canvas-bg"></canvas>
+    <div id="cursorSpotlight" class="cursor-spotlight"></div>
+    <div class="bg-glow bg-glow-top"></div>
+    <div class="bg-glow bg-glow-bottom"></div>
+  </div>
+
+  <!-- Perfectly Centered App Shell Container -->
+  <div class="app-container" id="appContainer">
+    
+    <!-- Top Branding Navbar -->
+    <header class="hh-header">
+      <div class="hh-banner-top">
+        <div class="hh-brand" id="brandHomeBtn">
+          <span class="hh-word-yellow">HACKER</span>
+          <span class="hh-word-pink">गोवा</span>
+          <span class="hh-word-yellow">HOUSE</span>
+        </div>
+      </div>
+      <div class="hh-subnav">
+        <div class="hh-pill">
+          <span class="pulse-dot"></span>
+          <span>Voice RAG Task 2</span>
+        </div>
+        <div class="header-actions">
+          <!-- Professional Anchored Language Selector Dropdown -->
+          <div class="lang-dropdown-wrapper" id="langDropdownWrapper">
+            <button id="langSelectBtn" class="pill-btn pill-btn-active" title="Choose Language">
+              <span id="currentLangLabel">English (EN)</span>
+              <svg class="dropdown-arrow-svg" viewBox="0 0 20 20" fill="currentColor" width="12" height="12">
+                <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
+              </svg>
+            </button>
+            
+            <div class="lang-dropdown-menu" id="langDropdownMenu" style="display: none;">
+              <button class="lang-dropdown-item active" data-lang="en">
+                <div class="lang-item-content">
+                  <span class="lang-item-primary">English</span>
+                  <span class="lang-item-native">en-IN</span>
+                </div>
+                <span class="lang-item-check">✓</span>
+              </button>
+
+              <button class="lang-dropdown-item" data-lang="hi">
+                <div class="lang-item-content">
+                  <span class="lang-item-primary">Hindi</span>
+                  <span class="lang-item-native">हिंदी (hi-IN)</span>
+                </div>
+                <span class="lang-item-check">✓</span>
+              </button>
+
+              <button class="lang-dropdown-item" data-lang="hinglish">
+                <div class="lang-item-content">
+                  <span class="lang-item-primary">Hinglish</span>
+                  <span class="lang-item-native">हिंग्लिश (Roman Hindi)</span>
+                </div>
+                <span class="lang-item-check">✓</span>
+              </button>
+
+              <button class="lang-dropdown-item" data-lang="as">
+                <div class="lang-item-content">
+                  <span class="lang-item-primary">Assamese</span>
+                  <span class="lang-item-native">অসমীয়া (as-IN)</span>
+                </div>
+                <span class="lang-item-check">✓</span>
+              </button>
+
+              <button class="lang-dropdown-item" data-lang="bn">
+                <div class="lang-item-content">
+                  <span class="lang-item-primary">Bengali</span>
+                  <span class="lang-item-native">বাংলা (bn-IN)</span>
+                </div>
+                <span class="lang-item-check">✓</span>
+              </button>
+
+              <button class="lang-dropdown-item" data-lang="gu">
+                <div class="lang-item-content">
+                  <span class="lang-item-primary">Gujarati</span>
+                  <span class="lang-item-native">ગુજરાતી (gu-IN)</span>
+                </div>
+                <span class="lang-item-check">✓</span>
+              </button>
+
+              <button class="lang-dropdown-item" data-lang="kn">
+                <div class="lang-item-content">
+                  <span class="lang-item-primary">Kannada</span>
+                  <span class="lang-item-native">ಕನ್ನಡ (kn-IN)</span>
+                </div>
+                <span class="lang-item-check">✓</span>
+              </button>
+
+              <button class="lang-dropdown-item" data-lang="ml">
+                <div class="lang-item-content">
+                  <span class="lang-item-primary">Malayalam</span>
+                  <span class="lang-item-native">മലയാളം (ml-IN)</span>
+                </div>
+                <span class="lang-item-check">✓</span>
+              </button>
+
+              <button class="lang-dropdown-item" data-lang="mr">
+                <div class="lang-item-content">
+                  <span class="lang-item-primary">Marathi</span>
+                  <span class="lang-item-native">मराठी (mr-IN)</span>
+                </div>
+                <span class="lang-item-check">✓</span>
+              </button>
+
+              <button class="lang-dropdown-item" data-lang="ne">
+                <div class="lang-item-content">
+                  <span class="lang-item-primary">Nepali</span>
+                  <span class="lang-item-native">नेपाली (ne-NP)</span>
+                </div>
+                <span class="lang-item-check">✓</span>
+              </button>
+
+              <button class="lang-dropdown-item" data-lang="or">
+                <div class="lang-item-content">
+                  <span class="lang-item-primary">Odia</span>
+                  <span class="lang-item-native">ଓଡ଼ିଆ (or-IN)</span>
+                </div>
+                <span class="lang-item-check">✓</span>
+              </button>
+
+              <button class="lang-dropdown-item" data-lang="pa">
+                <div class="lang-item-content">
+                  <span class="lang-item-primary">Punjabi</span>
+                  <span class="lang-item-native">ਪੰਜਾਬੀ (pa-IN)</span>
+                </div>
+                <span class="lang-item-check">✓</span>
+              </button>
+
+              <button class="lang-dropdown-item" data-lang="sa">
+                <div class="lang-item-content">
+                  <span class="lang-item-primary">Sanskrit</span>
+                  <span class="lang-item-native">संस्कृतम् (sa-IN)</span>
+                </div>
+                <span class="lang-item-check">✓</span>
+              </button>
+
+              <button class="lang-dropdown-item" data-lang="ta">
+                <div class="lang-item-content">
+                  <span class="lang-item-primary">Tamil</span>
+                  <span class="lang-item-native">தமிழ் (ta-IN)</span>
+                </div>
+                <span class="lang-item-check">✓</span>
+              </button>
+
+              <button class="lang-dropdown-item" data-lang="te">
+                <div class="lang-item-content">
+                  <span class="lang-item-primary">Telugu</span>
+                  <span class="lang-item-native">తెలుగు (te-IN)</span>
+                </div>
+                <span class="lang-item-check">✓</span>
+              </button>
+
+              <button class="lang-dropdown-item" data-lang="ur">
+                <div class="lang-item-content">
+                  <span class="lang-item-primary">Urdu</span>
+                  <span class="lang-item-native">اردو (ur-IN)</span>
+                </div>
+                <span class="lang-item-check">✓</span>
+              </button>
+            </div>
+          </div>
+
+          <button id="telemetryToggleBtn" class="pill-btn pill-btn-ghost" title="Toggle Backend Inspector">⚡ Inspector</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Viewport -->
+    <main class="chat-viewport" id="chatViewport">
+      
+      <!-- Centered Welcome Hero Section -->
+      <section class="hero-section" id="heroSection">
+        <div class="hero-avatar">
+          <div class="avatar-ring"></div>
+          <span class="avatar-emoji">🌴</span>
+        </div>
+        <h1 class="hero-title">Hey, Hacker!<br><span class="hero-title-sub">How can I help you?</span></h1>
+        <p class="hero-subtitle">Your multilingual voice-powered MSMARCO-XI assistant is ready</p>
+      </section>
+
+      <!-- Main Search Bar (Directly below tagline on landing, docked at bottom during chat) -->
+      <div class="input-bar-container" id="inputBarContainer">
+        <div class="input-pill-wrapper">
+          <button class="icon-btn" id="clearChatBtn" title="Reset to Home">
+            <span>✨</span>
+          </button>
+          
+          <input 
+            type="text" 
+            id="textInput" 
+            class="chat-text-input" 
+            placeholder="Ask a question or tap the mic..." 
+            autocomplete="off"
+          >
+
+          <!-- Mic Button -->
+          <button class="mic-pill-btn" id="mainMicBtn" title="Speak Voice Question">
+            <div class="mic-glow"></div>
+            <svg class="mic-icon-svg" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/>
+              <path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/>
+            </svg>
+          </button>
+
+          <!-- Send Button -->
+          <button class="send-pill-btn" id="mainSendBtn" title="Send Query">
+            <svg viewBox="0 0 24 24" fill="currentColor" class="send-icon-svg">
+              <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Centered Suggestion Action Pills (Directly below search bar) -->
+      <div class="suggestion-pills-row" id="suggPillsRow">
+        <button class="sugg-pill" data-q="Where is Bhadla Solar Park and what is its capacity?">
+          <span class="pill-icon">☀️</span> Solar Energy
+        </button>
+        <button class="sugg-pill" data-q="What is the difference between Kharif and Rabi crops in India?">
+          <span class="pill-icon">🌾</span> Monsoon Crops
+        </button>
+        <button class="sugg-pill" data-q="How does UPI work and what is the role of NPCI and VPA?">
+          <span class="pill-icon">💳</span> UPI Payments
+        </button>
+        <button class="sugg-pill" data-q="When did Chandrayaan-3 land on the Moon and what did Pragyan rover do?">
+          <span class="pill-icon">🚀</span> Chandrayaan-3
+        </button>
+        <button class="sugg-pill" data-q="When was the Constitution of India adopted and what is Article 32?">
+          <span class="pill-icon">📜</span> Indian Constitution
+        </button>
+        <button class="sugg-pill" data-q="भारतीय संविधान के भाग 3 में कौन से मौलिक अधिकार हैं?">
+          <span class="pill-icon">📜</span> संविधान (Hindi)
+        </button>
+        <button class="sugg-pill" data-q="What are the three Tridoshas in Ayurveda and what is their role?">
+          <span class="pill-icon">🌿</span> Ayurveda Tridosha
+        </button>
+        <button class="sugg-pill" data-q="What is the capital of Goa and what are its major sanctuaries?">
+          <span class="pill-icon">🌴</span> Goa Geography
+        </button>
+        <button class="sugg-pill" data-q="What is quantum computing and what is India's National Quantum Mission?">
+          <span class="pill-icon">⚛️</span> Quantum Computing
+        </button>
+      </div>
+
+      <!-- Popular Topics in Dataset (Symmetric 2-Column Grid) -->
+      <div class="topics-container" id="topicsContainer">
+        <div class="topics-header">
+          <h2>Popular Topics in Dataset</h2>
+          <span class="topics-tag">ai4bharat/MSMARCO-XI</span>
+        </div>
+
+        <div class="topics-grid">
+          <!-- 1. Quantum & Supercomputing -->
+          <div class="topic-card" data-q="What is quantum computing, qubits superposition, and India's National Quantum Mission?">
+            <div class="topic-icon-box bg-purple">⚛️</div>
+            <div class="topic-info">
+              <h3>Quantum &amp; Supercomputing</h3>
+              <p>Qubits, NQM ₹6,003 Cr mission, C-DAC AIRAWAT &amp; PARAM</p>
+            </div>
+          </div>
+
+          <!-- 2. Solar & Renewable Energy -->
+          <div class="topic-card" data-q="Where is Bhadla Solar Park and what is its capacity in Rajasthan?">
+            <div class="topic-icon-box bg-yellow">☀️</div>
+            <div class="topic-info">
+              <h3>Renewable Energy</h3>
+              <p>Bhadla 2,245 MW, 70+ GW solar capacity, National Solar Mission</p>
+            </div>
+          </div>
+
+          <!-- 3. Monsoon & Agriculture -->
+          <div class="topic-card" data-q="What is the difference between Kharif and Rabi crop seasons in Indian agriculture?">
+            <div class="topic-icon-box bg-emerald">🌾</div>
+            <div class="topic-info">
+              <h3>Monsoon &amp; Crops</h3>
+              <p>June–Sept Southwest Monsoon, Kharif rice, Rabi wheat</p>
+            </div>
+          </div>
+
+          <!-- 4. Digital Payments & UPI -->
+          <div class="topic-card" data-q="How does UPI work and what is the role of NPCI and VPA?">
+            <div class="topic-icon-box bg-cyan">💳</div>
+            <div class="topic-info">
+              <h3>Digital Public Stack</h3>
+              <p>NPCI, IMPS, 2-factor authentication, ₹18+ lakh Cr monthly</p>
+            </div>
+          </div>
+
+          <!-- 5. Chandrayaan-3 Moon Mission -->
+          <div class="topic-card" data-q="When did Chandrayaan-3 land on the Moon and what did Pragyan rover do?">
+            <div class="topic-icon-box bg-purple">🚀</div>
+            <div class="topic-info">
+              <h3>Chandrayaan-3</h3>
+              <p>Aug 23 2023 lunar landing, Vikram lander &amp; Pragyan rover</p>
+            </div>
+          </div>
+
+          <!-- 6. Constitution & Fundamental Rights -->
+          <div class="topic-card" data-q="भारतीय संविधान के भाग 3 में कौन से मौलिक अधिकार हैं और अनुच्छेद 32 क्या है?">
+            <div class="topic-icon-box bg-pink">📜</div>
+            <div class="topic-info">
+              <h3>भारतीय संविधान व अधिकार</h3>
+              <p>अनुच्छेद 12-35, समानता, स्वतंत्रता, डॉ. अम्बेडकर का विचार</p>
+            </div>
+          </div>
+
+          <!-- 7. Ayurveda & Healthcare -->
+          <div class="topic-card" data-q="What is the principle of Tridosha in Ayurveda and what are classical Samhitas?">
+            <div class="topic-icon-box bg-teal">🌿</div>
+            <div class="topic-info">
+              <h3>Ayurveda &amp; Healthcare</h3>
+              <p>Vata, Pitta, Kapha bio-energies, Charaka &amp; Sushruta Samhita</p>
+            </div>
+          </div>
+
+          <!-- 8. Goa Ecology & Geography -->
+          <div class="topic-card" data-q="What is the capital of Goa, how many districts are there, and when was it liberated?">
+            <div class="topic-icon-box bg-blue">🌴</div>
+            <div class="topic-info">
+              <h3>Goa Ecology &amp; History</h3>
+              <p>Panaji capital, 2 districts, Operation Vijay 1961, Dudhsagar</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Chat Messages Stream -->
+      <div class="messages-list" id="messagesList" style="display: none;"></div>
+
+    </main>
+
+    <!-- Voice Listening Modal (Glowing Organic Orb) -->
+    <div class="voice-modal-overlay" id="voiceModal" style="display: none;">
+      <div class="voice-modal-card">
+        <button class="modal-close-btn" id="voiceModalCloseBtn">✕</button>
+        
+        <div class="orb-container">
+          <div class="voice-orb" id="voiceOrb">
+            <div class="orb-wave wave-1"></div>
+            <div class="orb-wave wave-2"></div>
+            <div class="orb-wave wave-3"></div>
+            <div class="orb-core"></div>
+          </div>
+        </div>
+
+        <div class="voice-status-text" id="voiceStatusText">Voice RAG is listening...</div>
+        
+        <!-- Live Transcribed Speech (Real-Time Voice Words) -->
+        <div class="live-transcript-box" id="liveTranscriptBox">
+          <p id="liveTranscriptText" class="live-transcript-placeholder">Speak naturally into your microphone (English, Hindi, Hinglish, Tamil, Bengali)...</p>
+        </div>
+
+        <canvas id="voiceCanvas" class="voice-canvas" width="280" height="35"></canvas>
+
+        <div class="voice-modal-actions">
+          <button class="btn-voice-stop" id="voiceStopBtn">
+            <span class="stop-icon">■</span> Done Speaking
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Active Speech Player / Stop Speaking Bar -->
+    <div class="active-audio-bar" id="globalAudioBar" style="display: none;">
+      <div class="audio-wave-anim">
+        <span class="audio-bar b1"></span>
+        <span class="audio-bar b2"></span>
+        <span class="audio-bar b3"></span>
+        <span class="audio-bar b4"></span>
+      </div>
+      <span class="audio-speaking-text" id="globalAudioText">🔊 Speaking answer...</span>
+      <button class="btn-stop-audio" id="globalStopAudioBtn" title="Stop Audio Speaking">
+        ⏹️ Stop Speaking
+      </button>
+    </div>
+
+    <!-- Collapsible 15-Feature Telemetry Inspector Drawer -->
+    <div class="telemetry-drawer" id="telemetryDrawer" style="display: none;">
+      <div class="telemetry-header">
+        <div class="telemetry-title">
+          <span>⚡ Backend Telemetry &amp; 15-Feature Suite</span>
+          <span class="telemetry-badge-green" id="telemetryLatencyBadge">&lt; 200ms Target</span>
+        </div>
+        <button class="drawer-close-btn" id="drawerCloseBtn">✕</button>
+      </div>
+
+      <div class="telemetry-body">
+        <!-- 4 Quantile Metrics -->
+        <div class="telemetry-metrics-row">
+          <div class="tel-metric">
+            <div class="tel-label">P50 (Median)</div>
+            <div class="tel-val text-emerald" id="drawerP50">4.79 ms</div>
+          </div>
+          <div class="tel-metric">
+            <div class="tel-label">P70 Latency</div>
+            <div class="tel-val text-emerald" id="drawerP70">4.97 ms</div>
+          </div>
+          <div class="tel-metric">
+            <div class="tel-label">P90 Latency</div>
+            <div class="tel-val text-cyan" id="drawerP90">5.35 ms</div>
+          </div>
+          <div class="tel-metric">
+            <div class="tel-label">P100 (Max Peak)</div>
+            <div class="tel-val text-purple" id="drawerP100">6.22 ms</div>
+          </div>
+        </div>
+
+        <!-- 15 Features Verification Checklist -->
+        <div class="tel-features-grid">
+          <div class="tel-feat">✅ 1. Adaptive Multi-Strategy Chunking</div>
+          <div class="tel-feat">✅ 2. Hybrid Dense + BM25 Retrieval</div>
+          <div class="tel-feat">✅ 3. Interaction Reranking Layer</div>
+          <div class="tel-feat">✅ 4. P50/P70/P100 Latency Suite</div>
+          <div class="tel-feat">✅ 5. Groundedness &amp; Faithfulness</div>
+          <div class="tel-feat">✅ 6. Pydantic AI Harness &amp; Retry</div>
+          <div class="tel-feat">✅ 7. Multilingual Indic Engine (16 Langs)</div>
+          <div class="tel-feat">✅ 8. Query-Adaptive Intent Router</div>
+          <div class="tel-feat">✅ 9. Smart Context Compression</div>
+          <div class="tel-feat">✅ 10. Sub-1ms Semantic Cache</div>
+          <div class="tel-feat">✅ 11. Confidence-Based Abstention</div>
+          <div class="tel-feat">✅ 12. IR Evaluation Suite (MRR 0.93)</div>
+          <div class="tel-feat">✅ 13. Query Rewriting &amp; HyDE</div>
+          <div class="tel-feat">✅ 14. Streaming Low-Latency STT</div>
+          <div class="tel-feat">✅ 15. Observability &amp; Circuit Breaker</div>
+        </div>
+
+        <div class="telemetry-actions">
+          <button class="btn-tel-action" id="runTelBenchmarkBtn">🚀 Re-run 100-Query Benchmark</button>
+          <button class="btn-tel-action" id="runTelIRSuiteBtn">🎯 Re-run IR Eval (MRR@5)</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="./tech_background.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
