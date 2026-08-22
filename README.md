@@ -95,11 +95,3 @@ python main.py
 Open **`http://localhost:8000`** in your browser to interact with the full-featured dashboard.
 
 ---
-
-## 🎬 Submission Details
-
-- **Submission Form**: [Google Form Link](https://forms.gle/MNvCjcv23Hn2Eeu58)
-- **Mandatory Hashtag**: `#RAGInGoa`
-- **Video 1 (90s Team Process Video)**: [`video_scripts/team_process_video_script.md`](file:///Users/aman/Documents/GOAHACKA/video_scripts/team_process_video_script.md)
-- **Video 2 (Live Product Demo Video)**: [`video_scripts/demo_video_script.md`](file:///Users/aman/Documents/GOAHACKA/video_scripts/demo_video_script.md)
-- **Social Media Copy**: [`video_scripts/social_media_prompts.md`](file:///Users/aman/Documents/GOAHACKA/video_scripts/social_media_prompts.md)
